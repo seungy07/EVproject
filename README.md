@@ -34,7 +34,7 @@
 5. [기술적 고민](#-기술적-고민)
 6. [결과와 한계](#-결과와-한계)
 7. [기술 스택](#-기술-스택)
-8. [담당 작업](#-담당-작업)
+8. [트러블슈팅과 구현 역량](#-트러블슈팅과-구현-역량)
 9. [저장소 구성](#-저장소-구성)
 10. [실행 방법](#%EF%B8%8F-실행-방법)
 
@@ -187,9 +187,19 @@ flowchart LR
 
 <p align="right"><a href="#readme-top">⬆️ 맨 위로</a></p>
 
-## 🙋 담당 작업
+## 🧩 트러블슈팅과 구현 역량
 
-공공기관에서 받은 CSV·Excel의 원본 범위를 확인하고, 강남구 분석에 필요한 행과 열을 선별해 공간 전처리에 사용할 입력 자료를 정리했습니다. 생활인구·전기차 등록·공동주택 자료의 집계 단위와 사용 변수를 명시해 격자별 수요 산정에 사용할 수 있도록 구성했습니다.
+구현하며 만난 문제 10가지의 원인과 해결 과정, 이 경험에서 얻을 수 있는 역량을 PDF로 정리했습니다.
+
+📄 **[트러블슈팅과 구현 역량 PDF 보기](ChargeSolution/docs/troubleshooting-and-skills.pdf)**
+
+| 영역 | 주요 트러블슈팅 | 얻을 수 있는 역량 |
+| --- | --- | --- |
+| 데이터 | 공간 변환 뒤 6.60배로 늘어난 인구의 원인 추적, 파일별 인코딩·열 이름 차이 처리 | 공공데이터 정제, 공간 조인, 데이터 품질 검증 |
+| 수요 모델 | PCA 점수의 방향 통일 | KDE·정규화·PCA를 이용한 지표 설계 |
+| 최적화 | 끝없이 커지는 수요 점수에 상한 추가, 예산식 단위 통일, 거점 난립 방지 | MILP 모델링, 제약조건 설계 |
+| 서비스 검증 | 포화 상태의 대기시간 처리, 비교 지표에 섞인 고정값 확인 | 대기행렬 이론, 공정한 평가 설계 |
+| 실행 환경 | Windows 솔버 권한 오류, 경로·파일 권한·포트 충돌 처리 | 디버깅, 파이프라인 설계, 재실행 가능한 환경 구성 |
 
 <p align="right"><a href="#readme-top">⬆️ 맨 위로</a></p>
 
@@ -204,6 +214,7 @@ flowchart LR
 | [`resources/`](ChargeSolution/resources/) | 시설물 목록과 주차장 입력 자료 |
 | [`outputs/`](ChargeSolution/outputs/) | 선정 입지, 시간대별 격자 강도, 기존 충전소의 JSON·JS 파일 |
 | [`docs/images/`](ChargeSolution/docs/images/) | README 그림과 대시보드 화면 |
+| [`docs/troubleshooting-and-skills.pdf`](ChargeSolution/docs/troubleshooting-and-skills.pdf) | 트러블슈팅과 구현 역량 정리 |
 
 <p align="right"><a href="#readme-top">⬆️ 맨 위로</a></p>
 
